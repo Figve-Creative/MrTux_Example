@@ -417,6 +417,7 @@ const Book = () => {
     weight: form.weight,
     measurements: measurementsSummary,
     notes: form.notes.trim(),
+    deposit: `${SITE.measurementsDeposit} deposit due${SITE.depositPaymentUrl ? " (guest sent to payment link)" : " (send payment link)"}`,
   };
 
   const submitMeasurements = async () => {
@@ -522,8 +523,8 @@ const Book = () => {
         <p className="eyebrow">Mr. Tux</p>
         <h1 className="mt-3 font-display text-4xl sm:text-5xl">How can we help?</h1>
         <p className="mt-4 text-sm text-muted-foreground">
-          Registering a wedding is free, with no deposit online — a first payment is taken in store when you reserve.
-          Pricing is confirmed by our team in person.
+          Booking an appointment is free, with no deposit online. Submitting measurements from out of town takes a{" "}
+          {SITE.measurementsDeposit} deposit. Pricing is confirmed by our team.
         </p>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -993,6 +994,10 @@ const Book = () => {
                       </div>
                     ))}
                   </dl>
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    A {SITE.measurementsDeposit} deposit is required to submit measurements. After you send them, you'll
+                    pay it securely on the next screen.
+                  </p>
                   {submitStatus === "error" && (
                     <p className="mt-4 text-sm text-destructive">
                       That didn't go through. Please try again, or call us at {SITE.phone}.
@@ -1036,6 +1041,32 @@ const Book = () => {
                     ? "We have your measurements. Our team will be in touch if we need anything else."
                     : "We have your details. Our team will see you at your appointment — or call us any time."}
                 </p>
+                {path === "measurements" && (
+                  <div className="mt-6 border border-border bg-surface p-5">
+                    <p className="eyebrow">Last step: deposit</p>
+                    {SITE.depositPaymentUrl ? (
+                      <>
+                        <p className="mt-2 text-sm text-muted-foreground">
+                          Your {SITE.measurementsDeposit} deposit completes your submission. Payment is handled on a
+                          secure page, and we never see your card details.
+                        </p>
+                        <a
+                          href={SITE.depositPaymentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex h-12 items-center justify-center bg-ink px-8 text-xs uppercase tracking-[0.18em] text-primary-foreground"
+                        >
+                          Pay {SITE.measurementsDeposit} Deposit
+                        </a>
+                      </>
+                    ) : (
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        We'll email you a secure link to pay your {SITE.measurementsDeposit} deposit within one business
+                        day. Prefer to pay by phone? Call us.
+                      </p>
+                    )}
+                  </div>
+                )}
                 {isWeddingParty && <ShareBox weddingLabel={weddingLabel} date={form.eventDate} party={party} />}
                 <a
                   href={SITE.phoneHref}

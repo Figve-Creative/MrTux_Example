@@ -37,6 +37,13 @@ ordering is a later phase. What changed:
     (Wedding-only answers are blank for "Myself" bookings; Height/Weight are "Myself"-only. For a
     wedding party, Notes also carries the wedding location, how they heard, first-store-visited
     and the party roster — Calendly allows 10 questions max.)
+- **Deposit (Dec 2026): Submit Your Measurements only** (out-of-town guests). Appointments stay
+  no-deposit online. After sending measurements, the thank-you screen shows a "Pay $50 Deposit"
+  button linking to `SITE.depositPaymentUrl` (hosted payment link; platform pending). While that
+  is "", it says we'll email a payment link within one business day, and the sales email notes
+  "send payment link". Amount text lives in `SITE.measurementsDeposit`. Terms, FAQ and /book intro
+  updated. Confirm the $50 counts toward the in-store first payment.
+- **Our Story** restored to the August copy (Joe, Ani, Jose; "Since 1977" — confirm).
 - **Shareable wedding link:** only shown after a *Wedding party* appointment is filled in
   (details step + again on the closing screen). It's stateless — `/book?for=measurements&wedding=<name>&date=<date>` —
   so nothing is stored; guests who open it land on Submit Your Measurements with the wedding

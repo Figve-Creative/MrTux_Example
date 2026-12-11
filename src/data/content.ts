@@ -8,21 +8,15 @@ export const eventsWeSupport = [
 ];
 
 export const storyChapters = [
+  // Restored from the August 2026 site (Joe, Ani and Jose). Used on /our-story
+  // and as the homepage story teaser (first two entries).
   {
-    title: "A new chapter",
-    body: "Mr. Tux began in a Miami shop with a tape measure, a steamer and a simple belief: a man should never be the least considered person in the room. Three generations later the shop is still here, and the belief has not moved.",
+    title: "Joe, Ani, and a dream.",
+    body: "Joe and Ani started Mr. Tux with a dream and a lot of hard work. Together, they built it into more than a rental shop: the largest in-house formalwear inventory in the area, trained fit specialists, and a level of care that turned first-time customers into regulars.",
   },
   {
-    title: "Fitted in person",
-    body: "Fit is the whole argument. Book an appointment, then come in and we fit you to your exact size ourselves — no guessing, no ten-minute panic in a fitting room before the ceremony.",
-  },
-  {
-    title: "Cloth first",
-    body: "Super 130s wool, satin-faced lapels, Italian velvet, marcella waistcoats. We buy the cloth we would wear, then we look after it between events.",
-  },
-  {
-    title: "Come and see us",
-    body: "Everything here can be done from a phone. It is still better in person, with coffee, a mirror and someone who has dressed a thousand weddings.",
+    title: "The soul of the place",
+    body: "They are the ones who remember a groom's name from his first fitting, and make a nervous teenager feel sharp before prom. Now their son, Jose, is carrying the legacy forward.",
   },
 ];
 
@@ -33,7 +27,7 @@ export const faqs = [
   },
   {
     q: "Is there a deposit?",
-    a: "No deposit is taken online. When you reserve your order in the store, a first payment is required — $50 for a wedding party, $100 for an individual rental — and it is non-refundable if the order is cancelled. Pricing varies by look and accessories, and we confirm your total before your order is accepted.",
+    a: "No deposit is needed to book an appointment. If you're out of town and submit your measurements online, a $50 deposit completes the submission. When you reserve your order in the store, a first payment is required — $50 for a wedding party, $100 for an individual rental — and it is non-refundable if the order is cancelled. Pricing varies by look and accessories, and we confirm your total before your order is accepted.",
   },
   {
     q: "When can I pick up my rental?",

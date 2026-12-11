@@ -9,7 +9,7 @@ const sections = [
   },
   {
     title: "2. First payment",
-    body: "No deposit is taken on this website. A first payment is required in the store on all orders — $50 for a wedding party and $100 for an individual rental — and it is non-refundable if the order is cancelled. A major credit card is required for all rentals.",
+    body: "No deposit is taken to book an appointment. Guests who submit measurements from out of town pay a $50 deposit online, through our payment provider, to complete the submission. A first payment is required in the store on all orders — $50 for a wedding party and $100 for an individual rental — and it is non-refundable if the order is cancelled. A major credit card is required for all rentals.",
   },
   {
     title: "3. Fit and pickup",

@@ -11,6 +11,12 @@ export const SITE = {
   // email the shop inbox it was created for). Leave "" until created — the form then
   // falls back to opening the visitor's email app. See docs/STATUS.md.
   web3formsKey: "bf61744e-1ea0-47cc-bb1c-a3c1c70d7df5",
+  // Deposit for submitted (out-of-town) measurements. Amount is display text only —
+  // the real amount is set on the payment link itself. Paste the hosted payment
+  // link (Stripe Payment Link, Square, PayPal...) into depositPaymentUrl once the
+  // platform is chosen. While it's "", the thank-you screen says we'll email a link.
+  measurementsDeposit: "$50",
+  depositPaymentUrl: "",
   phone: "305.595.0709",
   phoneHref: "tel:+13055950709",
   address: {

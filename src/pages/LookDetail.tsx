@@ -52,7 +52,7 @@ const LookDetail = () => {
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{look.description}</p>
             <p className="mt-6 font-display text-2xl">Prices vary</p>
             <p className="text-sm text-muted-foreground">
-              No deposit online · final pricing confirmed with our team
+              Final pricing confirmed with our team
             </p>
 
             <div className="mt-8 border-t border-border pt-6">
