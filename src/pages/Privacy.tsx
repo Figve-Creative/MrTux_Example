@@ -19,7 +19,7 @@ const sections = [
   },
   {
     title: "Your choices",
-    body: "You may request a copy of your information, correct it, or ask us to delete it by writing to us. You can unsubscribe from marketing email with the link in any message.",
+    body: "You may request a copy of your information, correct it, or ask us to delete your account and personal information at any time by writing to sales@mrtuxstyles.com. We will delete it promptly, except for records we are legally required to keep, such as payment and tax records. You can unsubscribe from marketing email with the link in any message.",
   },
   {
     title: "Cookies and measurement",

@@ -351,8 +351,6 @@ const Book = () => {
       .map(([k, v]) => `${k} ${v}`);
     if (everyday.length) parts.push(`everyday sizes: ${everyday.join(", ")}`);
     if (sizeProfile.shoeSize) parts.push(`shoe ${sizeProfile.shoeSize}`);
-    if (sizeProfile.measurements?.shoeWidth) parts.push(`shoe width ${sizeProfile.measurements.shoeWidth}`);
-    if (sizeProfile.beltSize) parts.push(`belt ${sizeProfile.beltSize}`);
     return parts.join(" | ");
   })();
 

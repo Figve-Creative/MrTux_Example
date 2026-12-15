@@ -27,7 +27,7 @@ export const faqs = [
   },
   {
     q: "Is there a deposit?",
-    a: "No deposit is needed to book an appointment. If you're out of town and submit your measurements online, a $50 deposit completes the submission. When you reserve your order in the store, a first payment is required — $50 for a wedding party, $100 for an individual rental — and it is non-refundable if the order is cancelled. Pricing varies by look and accessories, and we confirm your total before your order is accepted.",
+    a: "No deposit is needed to book an appointment. If you're out of town and submit your measurements online, a $100 deposit completes the submission. When you reserve your order in the store, a first payment is required — $50 for a wedding party, $100 for an individual rental — and it is non-refundable if the order is cancelled. Pricing varies by look and accessories, and we confirm your total before your order is accepted.",
   },
   {
     q: "When can I pick up my rental?",
@@ -67,9 +67,9 @@ export const blogPosts = [
     slug: "measure-yourself-properly",
     title: "How to measure yourself properly",
     date: "2026-07-02",
-    excerpt: "Seven measurements, one tape, ten minutes. Do it over a dress shirt and stand normally.",
+    excerpt: "Six measurements, one tape, ten minutes. Do it over a dress shirt and stand normally.",
     body: [
-      "Chest, waist, hips, inseam, neck, sleeve and shoulder. Keep the tape level and snug, not tight, and stand as you actually stand.",
+      "Chest, waist, hips, outseam, neck and sleeve. Keep the tape level and snug, not tight, and stand as you actually stand.",
       "Neck: measure where the collar sits and add a finger's width. Sleeve: from the centre back of the neck, across the shoulder, to the wrist bone with the arm slightly bent.",
       "These numbers are your starting point, not the final word — small errors are forgiven, because we fit you to your exact size in person when you pick up.",
     ],

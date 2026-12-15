@@ -15,7 +15,7 @@ export const SITE = {
   // the real amount is set on the payment link itself. Paste the hosted payment
   // link (Stripe Payment Link, Square, PayPal...) into depositPaymentUrl once the
   // platform is chosen. While it's "", the thank-you screen says we'll email a link.
-  measurementsDeposit: "$50",
+  measurementsDeposit: "$100",
   depositPaymentUrl: "",
   phone: "305.595.0709",
   phoneHref: "tel:+13055950709",

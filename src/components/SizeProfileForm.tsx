@@ -7,17 +7,9 @@ const MEASUREMENTS = [
   { key: "chest", label: "Chest", hint: "Around the fullest part, arms down." },
   { key: "waist", label: "Waist", hint: "At the natural waist, over a shirt." },
   { key: "hips", label: "Hips", hint: "Around the seat at its fullest." },
-  { key: "inseam", label: "Inseam", hint: "Crotch to top of the shoe." },
   { key: "outseam", label: "Outseam", hint: "Waist down the outside of the leg to the shoe." },
   { key: "neck", label: "Neck", hint: "Where the collar sits, plus a finger." },
   { key: "sleeve", label: "Sleeve", hint: "Centre back neck to wrist bone." },
-  { key: "shoulder", label: "Shoulder", hint: "Seam to seam across the back." },
-];
-
-const EVERYDAY = [
-  { key: "jeans", label: "Jeans", placeholder: "e.g. 32 x 32" },
-  { key: "dressShirt", label: "Dress shirt", placeholder: "e.g. 15.5 / 34-35 or M" },
-  { key: "jacket", label: "Jacket / blazer", placeholder: "e.g. 40R" },
 ];
 
 const BRANDS = ["Tom Ford", "Brioni", "Hugo Boss", "Ralph Lauren", "Canali", "Ermenegildo Zegna"];
@@ -26,8 +18,30 @@ const TROUSERS = ["28", "30", "32", "34", "36", "38", "40", "42"];
 const SHIRTS = ["14.5", "15", "15.5", "16", "16.5", "17", "17.5", "18"];
 const SHOES = ["7", "7.5", "8", "8.5", "9", "9.5", "10", "10.5", "11", "11.5", "12", "13", "14"];
 const COAT_LENGTHS = ["Short", "Regular", "Long", "Extra long"];
-const SHOE_WIDTHS = ["Narrow", "Regular", "Wide"];
-const BELTS =["28", "30", "32", "34", "36", "38", "40", "42", "44"];
+
+// Everyday (off-the-rack) size choices.
+const JEAN_SIZES = Array.from({ length: 9 }, (_, i) => 28 + i * 2).flatMap((w) =>
+  [28, 30, 32, 34].map((l) => `${w} x ${l}`),
+);
+const SHIRT_LETTER = ["S", "M", "L", "XL", "2XL", "3XL"];
+const SHIRT_NECK = ["14.5", "15", "15.5", "16", "16.5", "17", "17.5", "18"];
+const EVERYDAY_JACKETS = [
+  "36S", "36R", "38S", "38R", "38L", "40S", "40R", "40L", "42S", "42R", "42L",
+  "44R", "44L", "46R", "46L", "48R", "48L", "50R", "50L", "52R",
+];
+
+const EVERYDAY: { key: string; label: string; groups: { label?: string; options: string[] }[] }[] = [
+  { key: "jeans", label: "Jeans (waist x length)", groups: [{ options: JEAN_SIZES }] },
+  {
+    key: "dressShirt",
+    label: "Dress shirt",
+    groups: [
+      { label: "Letter size", options: SHIRT_LETTER },
+      { label: "Neck size (inches)", options: SHIRT_NECK },
+    ],
+  },
+  { key: "jacket", label: "Jacket / blazer", groups: [{ options: EVERYDAY_JACKETS }] },
+];
 
 const fieldClass =
   "w-full border border-input bg-card px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-highlight";
@@ -41,7 +55,6 @@ const SizeProfileForm = ({ onSaved }: { onSaved?: () => void }) => {
   const [brand, setBrand] = useState(BRANDS[0]);
   const [brandSizes, setBrandSizes] = useState<SizeProfile["brandSizes"]>(sizeProfile.brandSizes ?? {});
   const [shoeSize, setShoeSize] = useState(sizeProfile.shoeSize ?? "");
-  const [beltSize, setBeltSize] = useState(sizeProfile.beltSize ?? "");
   const [saved, setSaved] = useState(false);
 
   const current = brandSizes?.[brand] ?? { jacket: "", trouser: "", shirt: "" };
@@ -49,7 +62,7 @@ const SizeProfileForm = ({ onSaved }: { onSaved?: () => void }) => {
     setBrandSizes({ ...(brandSizes ?? {}), [brand]: { ...current, [field]: value } });
 
   const save = () => {
-    setSizeProfile({ method, measurements, brandSizes, shoeSize, beltSize });
+    setSizeProfile({ method, measurements, brandSizes, shoeSize });
     setSaved(true);
     onSaved?.();
   };
@@ -145,17 +158,8 @@ const SizeProfileForm = ({ onSaved }: { onSaved?: () => void }) => {
             ))}
           </select>
         </label>
-        <label className="block">
-          <span className="eyebrow">Belt size</span>
-          <select value={beltSize} onChange={(e) => setBeltSize(e.target.value)} className={`${fieldClass} mt-2`}>
-            <option value="">Select</option>
-            {BELTS.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-        {/* Coat length and shoe width live inside `measurements` (as unitless
-            entries) so they sync without a database change. */}
+        {/* Coat length lives inside `measurements` (as a unitless entry) so it
+            syncs without a database change. */}
         <label className="block">
           <span className="eyebrow">Coat length</span>
           <select
@@ -165,19 +169,6 @@ const SizeProfileForm = ({ onSaved }: { onSaved?: () => void }) => {
           >
             <option value="">Select</option>
             {COAT_LENGTHS.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-        <label className="block">
-          <span className="eyebrow">Shoe width</span>
-          <select
-            value={measurements.shoeWidth ?? ""}
-            onChange={(e) => setMeasurements({ ...measurements, shoeWidth: e.target.value })}
-            className={`${fieldClass} mt-2`}
-          >
-            <option value="">Select</option>
-            {SHOE_WIDTHS.map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
@@ -197,13 +188,25 @@ const SizeProfileForm = ({ onSaved }: { onSaved?: () => void }) => {
               <label htmlFor={`everyday-${f.key}`} className="eyebrow">
                 {f.label}
               </label>
-              <input
+              <select
                 id={`everyday-${f.key}`}
-                placeholder={f.placeholder}
                 value={measurements[f.key] ?? ""}
                 onChange={(e) => setMeasurements({ ...measurements, [f.key]: e.target.value })}
                 className={`${fieldClass} mt-2`}
-              />
+              >
+                <option value="">Select</option>
+                {f.groups.map((g, gi) =>
+                  g.label ? (
+                    <optgroup key={gi} label={g.label}>
+                      {g.options.map((o) => (
+                        <option key={o}>{o}</option>
+                      ))}
+                    </optgroup>
+                  ) : (
+                    g.options.map((o) => <option key={o}>{o}</option>)
+                  ),
+                )}
+              </select>
             </div>
           ))}
         </div>

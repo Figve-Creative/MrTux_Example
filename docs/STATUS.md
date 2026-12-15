@@ -37,8 +37,21 @@ ordering is a later phase. What changed:
     (Wedding-only answers are blank for "Myself" bookings; Height/Weight are "Myself"-only. For a
     wedding party, Notes also carries the wedding location, how they heard, first-store-visited
     and the party roster — Calendly allows 10 questions max.)
+- **PHASE 2 PLAN (Dec 2026, agreed with Cora):** (1) Vercel `/api` serverless functions; secrets
+  (Suit Tracker key, Clover keys, Supabase service key) live ONLY in Vercel Environment Variables,
+  never in code/chat. (2) Clover Hosted Checkout for the measurements deposit (replaces the
+  "we'll email you a link" text). (3) Supabase phone (SMS code) login + profile: customer info,
+  card on file (Clover iframe token; store only token/last4/exp), sizes, rental history. (4) Suit
+  Tracker linked to the profile by phone/email to show who is ready to rent again; "Rent again"
+  button -> pay deposit -> staff calls to schedule pickup, calendar invite by email/.ics. (5) Card
+  expiry alerts (scheduled job) + card must be on file. (6) Delete-my-data (Privacy updated).
+  (7) Occasion filter on /collection (needs occasion tags per look) + link "Events we dress".
+  (8) Original mascot for the measuring guide. (9) ADA/WCAG audit. Calendly individual windows:
+  Tue 12-6, Thu 12-6, Sat 2-4 (Cora sets in Calendly; may need a separate individual event type).
+- **Measurements form (Dec 2026):** removed inseam, shoulder, belt size, shoe width; everyday sizes
+  are dropdowns; deposit is **$100** (`SITE.measurementsDeposit`).
 - **Deposit (Dec 2026): Submit Your Measurements only** (out-of-town guests). Appointments stay
-  no-deposit online. After sending measurements, the thank-you screen shows a "Pay $50 Deposit"
+  no-deposit online. After sending measurements, the thank-you screen shows a "Pay $100 Deposit"
   button linking to `SITE.depositPaymentUrl` (hosted payment link; platform pending). While that
   is "", it says we'll email a payment link within one business day, and the sales email notes
   "send payment link". Amount text lives in `SITE.measurementsDeposit`. Terms, FAQ and /book intro
