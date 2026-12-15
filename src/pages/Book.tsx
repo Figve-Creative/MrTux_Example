@@ -225,9 +225,10 @@ const Book = () => {
   const entry = parseEntry(searchParams.get("for"));
   const [path, setPathState] = useState<Path | null>(entry.path);
   const [who, setWho] = useState<Who>(entry.who);
-  const { event, setEvent, sizeProfile } = useApp();
-  // Spread over defaults so an event saved before a field existed doesn't leave
-  // it `undefined`.
+  const { setEvent, sizeProfile } = useApp();
+  // Always start blank (apart from what a shared link provides). We used to reload
+  // whatever was saved in the browser, which resurrected old or test entries and
+  // would show one person's details to the next person on a shared device.
   const [form, setForm] = useState(() => ({
     eventType: EVENT_TYPES[0],
     eventDate: searchParams.get("date") ?? "",
@@ -239,9 +240,6 @@ const Book = () => {
     partySize: "",
     formality: FORMALITY_OPTIONS[0],
     notes: "",
-    ...event,
-    // A shared link's date always wins over whatever was saved locally.
-    ...(searchParams.get("date") ? { eventDate: searchParams.get("date") as string } : {}),
   }));
 
   // Wedding-party appointment: who is getting married, plus the optional extras
